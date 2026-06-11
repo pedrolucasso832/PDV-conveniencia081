@@ -1,0 +1,36 @@
+{
+  "name": "fdv-conveniencia-081",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Aplicativo desktop para gestao, estoque, financeiro e PDV da Conveniencia 081.",
+  "main": "electron/main.cjs",
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1",
+    "desktop": "node scripts/start-electron.mjs",
+    "build": "vite build",
+    "serve:dist": "node scripts/serve-dist.mjs",
+    "verify:app": "node scripts/verify-app.mjs",
+    "preview": "vite preview --host 127.0.0.1"
+  },
+  "build": {
+    "appId": "br.com.fdvconveniencia081.app",
+    "productName": "FDV Conveniencia 081",
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "dist/**/*",
+      "electron/**/*",
+      "package.json"
+    ],
+    "win": {
+      "target": "nsis"
+    }
+  },
+  "devDependencies": {
+    "electron": "latest",
+    "electron-builder": "latest",
+    "vite": "latest"
+  }
+}
